@@ -67,15 +67,64 @@ function calculateAge(){
 
 }
 
+document.getElementById("contactForm").addEventListener("submit",function(event){
 
+    event.preventDefault();
 
+    var name =
+    document.getElementById("name").value.trim();
 
+    var email =
+    document.getElementById("email").value.trim();
 
+    var phone =
+    document.getElementById("phone").value.trim();
 
+    var password =
+    document.getElementById("password").value;
 
+    var confirmPassword =
+    document.getElementById("confirmPassword").value;
 
+    var message =
+    document.getElementById("message").value.trim();
 
+    var error = document.getElementById("error");
 
+    if(name=="" || email=="" || phone=="" || password=="" || confirmPassword=="" || message==""){
+
+        error.innerHTML="Please fill all fields.";
+
+        error.style.color="red";
+
+        return;
+    }
+    var emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailPattern.test(email)){
+        error.innerHTML="Invalid Email.";
+        return;
+
+    }
+    if(phone.length!=11){
+        error.innerHTML="Phone must be 11 digits.";
+        return;
+
+    }
+    if(password.length<6){
+        error.innerHTML="Password must be at least 6 characters.";
+        return;
+    }
+    if(password!=confirmPassword){
+        error.innerHTML="Passwords do not match.";
+        return;
+    }
+    error.style.color="green";
+    error.innerHTML="Form Submitted Successfully.";
+
+});
+function clearForm(){
+    document.getElementById("error").textContent="";
+}
 function changetheme(){
     document.body.classList.toggle("dark");
 

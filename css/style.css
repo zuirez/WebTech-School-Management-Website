@@ -47,6 +47,7 @@ display:inline-block;
 margin:10px;
 }
 
+<<<<<<< HEAD
 nav a{
 color:white;
 text-decoration:none;
@@ -141,3 +142,12 @@ display:inline-block;
 background:#222;
 color:white;
 }
+=======
+tr
+{
+    text-align: center;
+    padding: 10px;
+    border: 1px solid black;
+    background-color: lightblue;
+}
+>>>>>>> 5ad3f77420e67453e8d750ad2488358935026725
