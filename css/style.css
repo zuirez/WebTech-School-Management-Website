@@ -24,3 +24,14 @@
   align-items: center;
   gap: 20px;
 }
+
+.history, .vision, .mission, .facilities , .link
+{
+    margin: 20px;
+    padding: 20px;
+    border: 1px solid blue;
+    box-shadow: 2px 5px violet;
+    border-radius: 5px;
+    background-color: skyblue;
+  
+}
