@@ -36,12 +36,48 @@ document.getElementById("addClubBtn").addEventListener("click", function () {
     }
 });
 
-document.getElementById("addclubButton").addEventListener("click", function () {
-  var Club = document.getElementById("newClub").value.trim();
-    if (Club !== "") {
-        clubs.push(Club);
-        displayClubs();
-        document.getElementById("newClub").value = "";
-    }
+document.getElementById("deleteClubBtn").addEventListener("click", function () {
+  if (clubs.length > 0) {
+    clubs.pop();
+    displayClubs();
+  }
 });
+function calculateAge(){
+    var birthYear =
+    Number(document.getElementById("birthYear").value);
+    var age = currentYear - birthYear;
+    if(age<5){
+
+        document.getElementById("result").textContent =
+        "Not Eligible for Admission";
+
+    }
+    else{
+
+        document.getElementById("result").textContent =
+        "Eligible for Admission";
+
+    }
+    var name =
+    document.getElementById("studentName").value;
+    name = name.trim();
+    document.getElementById("processedName").textContent =
+    "Name : " + name.toUpperCase() +
+    " | Length : " + name.length;
+
+}
+
+
+
+
+
+
+
+
+
+
+function changetheme(){
+    document.body.classList.toggle("dark");
+
+}
 
